@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshChain</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ethers.js -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+
+    <h1>FreshChain</h1>
+
+    <!-- WALLET -->
+    <button onclick="connectWallet()">Connect Wallet</button>
+    <p id="walletAddress">Wallet: Not connected</p>
+
+    <hr>
+
+    <!-- ADMIN - REGISTER PRODUCER -->
+    <h2>Admin – Register Producer</h2>
+    <input type="text" id="producerAddress" placeholder="Producer Address">
+    <br><br>
+    <button onclick="registerProducer()">Register Producer</button>
+    <p id="producerStatus"></p>
+
+    <hr>
+
+    <!-- ADMIN - REGISTER TRANSPORTER -->
+    <h2>Admin – Register Transporter</h2>
+    <input type="text" id="transporterAddress" placeholder="Transporter Address">
+    <br><br>
+    <button onclick="registerTransporter()">Register Transporter</button>
+    <p id="transporterStatus"></p>
+
+    <hr>
+
+    <!-- ADMIN - REGISTER DISTRIBUTOR -->
+    <h2>Admin – Register Distributor</h2>
+    <input type="text" id="distributorAddress" placeholder="Distributor Address">
+    <br><br>
+    <button onclick="registerDistributor()">Register Distributor</button>
+    <p id="distributorStatus"></p>
+
+    <hr>
+
+    <!-- ADMIN - REGISTER RETAILER -->
+    <h2>Admin – Register Retailer</h2>
+    <input type="text" id="retailerAddress" placeholder="Retailer Address">
+    <br><br>
+    <button onclick="registerRetailer()">Register Retailer</button>
+    <p id="retailerStatus"></p>
+
+    <hr>
+
+    <!-- PRODUCER - CREATE BATCH -->
+    <h2>Producer – Create Batch</h2>
+    <input type="number" id="batchId" placeholder="Batch ID">
+    <br><br>
+    <input type="text" id="productName" placeholder="Product Name">
+    <br><br>
+    <input type="number" id="quantity" placeholder="Quantity">
+    <br><br>
+    <button onclick="createBatch()">Create Batch</button>
+    <p id="batchStatus"></p>
+
+    <hr>
+
+    <!-- TRANSPORTER - ADD SENSOR DATA -->
+    <h2>Transporter – Add Sensor Data</h2>
+    <input type="number" id="sensorBatchId" placeholder="Batch ID">
+    <br><br>
+    <input type="number" id="temperature" placeholder="Temperature (-10 to 40)">
+    <br><br>
+    <input type="number" id="humidity" placeholder="Humidity (0 to 40)">
+    <br><br>
+    <input type="text" id="location" placeholder="Location">
+    <br><br>
+    <button onclick="addSensorData()">Add Sensor Data</button>
+    <p id="sensorStatus"></p>
+
+    <hr>
+
+    <!-- OWNERSHIP TRANSFER -->
+    <h2>Transfer Ownership</h2>
+    <input type="number" id="transferBatchId" placeholder="Batch ID">
+    <br><br>
+    <input type="text" id="newOwner" placeholder="New Owner Address">
+    <br><br>
+    <button onclick="transferOwnership()">Transfer Ownership</button>
+    <p id="transferStatus"></p>
+
+    <hr>
+
+    <!-- RETAILER - ARRIVAL & INSPECTION -->
+    <h2>Retailer – Arrival & Inspection</h2>
+    <input type="number" id="arrivalBatchId" placeholder="Batch ID">
+    <br><br>
+    <select id="inspectionResult">
+        <option value="true">Passed Inspection</option>
+        <option value="false">Failed Inspection</option>
+    </select>
+    <br><br>
+    <button onclick="markAsArrived()">Mark As Arrived</button>
+    <p id="arrivalStatus"></p>
+
+    <script src="app.js"></script>
+</body>
+</html>
+<hr>
+
+<h2>Customer – View Batch Information (Read Only)</h2>
+
+<input type="number" id="viewBatchId" placeholder="Enter Batch ID">
+<br><br>
+
+<button onclick="viewBatch()">View Batch</button>
+
+<h3>Batch Information</h3>
+<pre id="batchInfo"></pre>
+
+<h3>Sensor Data</h3>
+<pre id="sensorInfo"></pre>
+
